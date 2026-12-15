@@ -1,0 +1,83 @@
+{
+  "data": {
+    "n_complaints": 1600,
+    "n_problems": 50,
+    "noise_ratio": 0.18,
+    "horizon_days": 210,
+    "seed": 20251214,
+    "city": "Pune",
+    "language_mix": {
+      "en": 0.42,
+      "hi": 0.3,
+      "mr": 0.28
+    }
+  },
+  "embedding": {
+    "backend": "auto",
+    "model_name": "sentence-transformers/LaBSE",
+    "fallback_model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "dim": 256,
+    "char_ngram_range": [
+      3,
+      5
+    ],
+    "concept_weight": 4.0,
+    "char_block_weight": 0.5,
+    "word_block_weight": 0.7,
+    "use_concept_idf": true,
+    "cache_dir": "outputs/cache",
+    "batch_size": 64
+  },
+  "cluster": {
+    "alpha_semantic": 1.0,
+    "beta_geo": 0.9,
+    "gamma_time": 0.1,
+    "geo_scale_km": 0.8,
+    "geo_gate_km": 2.5,
+    "time_scale_days": 45.0,
+    "time_gate_days": 60.0,
+    "min_cluster_size": 5,
+    "min_samples": 3,
+    "cluster_selection_method": "eom",
+    "cluster_selection_epsilon": 0.0,
+    "backend": "auto",
+    "semantic_metric": "cosine"
+  },
+  "recurrence": {
+    "grace_period_days": 3.0,
+    "recurrence_window_days": 45.0,
+    "min_reports_per_episode": 1,
+    "burst_window_days": 7.0,
+    "burst_z_threshold": 2.0,
+    "stale_after_days": 14.0,
+    "seasonality_min_span_days": 120.0
+  },
+  "severity": {
+    "levels": [
+      "low",
+      "moderate",
+      "high",
+      "critical"
+    ],
+    "weights": {
+      "low": 0.25,
+      "moderate": 0.5,
+      "high": 0.8,
+      "critical": 1.0
+    },
+    "train_supervised_head": true,
+    "test_size": 0.25
+  },
+  "ranking": {
+    "w_recurrence": 0.26,
+    "w_repeat_failure": 0.24,
+    "w_unresolved_time": 0.2,
+    "w_severity": 0.16,
+    "w_spatial_concentration": 0.07,
+    "w_trend": 0.07,
+    "top_k": 15,
+    "persistence_threshold": 0.45
+  },
+  "output_dir": "outputs",
+  "random_state": 20251214
+}

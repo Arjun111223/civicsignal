@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------------------
+# CivicSignal - required
+# ---------------------------------------------------------------------------
+# Everything below is enough to run the whole project, including the from-scratch
+# HDBSCAN and the dependency-free multilingual encoder.
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+pandas>=2.0
+matplotlib>=3.7
+
+# ---------------------------------------------------------------------------
+# Optional - better quality, not required
+# ---------------------------------------------------------------------------
+# Real multilingual transformer embeddings (LaBSE covers English, Hindi and
+# Marathi). The pipeline detects these automatically and uses them instead of the
+# lexicon-bridged fallback encoder; nothing else needs to change.
+#
+#   pip install sentence-transformers torch
+#
+# The reference HDBSCAN implementation, useful for independently reproducing the
+# clustering numbers (run with --cluster-backend hdbscan):
+#
+#   pip install hdbscan

@@ -1,0 +1,16 @@
+﻿system,category_confounder_separated,category_confounder_evaluable,category_confounder_total,category_confounder_rate,colocation_confounder_separated,colocation_confounder_evaluable,colocation_confounder_total,colocation_confounder_rate,temporal_split_separated,temporal_split_evaluable,temporal_split_total,temporal_split_rate
+semantic only,1,3,8,0.3333333333333333,3,3,8,1.0,0,2,4,0.0
+geography only,8,8,8,1.0,0,8,8,0.0,0,4,4,0.0
+time only,0,0,8,,1,1,8,1.0,0,0,4,
+semantic + time,0,2,8,0.0,4,4,8,1.0,4,4,4,1.0
+semantic + geography (no gates),7,7,8,1.0,6,8,8,0.75,0,4,4,0.0
+semantic + geography + geo gate,7,7,8,1.0,6,8,8,0.75,0,4,4,0.0
+"all three, soft time only (g=0.25)",7,7,8,1.0,5,8,8,0.625,2,4,4,0.5
+"all three, heavy soft time (g=0.60)",6,6,8,1.0,1,7,8,0.14285714285714285,4,4,4,1.0
+all three + temporal gate (60d),7,7,8,1.0,5,8,8,0.625,4,4,4,1.0
+CivicSignal (tuned) [CivicSignal],7,7,8,1.0,6,8,8,0.75,4,4,4,1.0
+tuned minus semantics,8,8,8,1.0,0,8,8,0.0,2,4,4,0.5
+tuned minus geography,0,4,8,0.0,6,6,8,1.0,2,2,4,1.0
+tuned minus time (weight and gate),7,7,8,1.0,6,8,8,0.75,0,4,4,0.0
+tuned minus temporal gate,7,7,8,1.0,6,8,8,0.75,0,4,4,0.0
+tuned minus geographic gate,7,7,8,1.0,6,8,8,0.75,4,4,4,1.0

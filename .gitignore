@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Generated outputs
+# The figures, the experiment results and the administrator dashboard ARE
+# committed: they are the evidence behind the claims in docs/RESEARCH.md, and a
+# reviewer should be able to see them without running anything.
+# Everything else under outputs/ is bulky and fully reproducible from the seed
+# in config.default.json via `python run_pipeline.py`.
+outputs/*
+!outputs/dashboard.html
+!outputs/ranked_problems.csv
+!outputs/run_report.json
+!outputs/figures/
+!outputs/experiments/
+outputs/cache/
+outputs/corpus/
+outputs/complaints_enriched.csv
+outputs/problems.json

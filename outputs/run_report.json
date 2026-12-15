@@ -1,0 +1,538 @@
+{
+  "generated_at": "2026-12-15T09:43:13",
+  "as_of_data_date": "2025-09-27T13:45:27.391496",
+  "config": {
+    "data": {
+      "n_complaints": 1600,
+      "n_problems": 50,
+      "noise_ratio": 0.18,
+      "horizon_days": 210,
+      "seed": 20251214,
+      "city": "Pune",
+      "language_mix": {
+        "en": 0.42,
+        "hi": 0.3,
+        "mr": 0.28
+      }
+    },
+    "embedding": {
+      "backend": "auto",
+      "model_name": "sentence-transformers/LaBSE",
+      "fallback_model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dim": 256,
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "concept_weight": 4.0,
+      "char_block_weight": 0.5,
+      "word_block_weight": 0.7,
+      "use_concept_idf": true,
+      "cache_dir": "outputs/cache",
+      "batch_size": 64
+    },
+    "cluster": {
+      "alpha_semantic": 1.0,
+      "beta_geo": 0.9,
+      "gamma_time": 0.1,
+      "geo_scale_km": 0.8,
+      "geo_gate_km": 2.5,
+      "time_scale_days": 45.0,
+      "time_gate_days": 60.0,
+      "min_cluster_size": 5,
+      "min_samples": 3,
+      "cluster_selection_method": "eom",
+      "cluster_selection_epsilon": 0.0,
+      "backend": "auto",
+      "semantic_metric": "cosine"
+    },
+    "recurrence": {
+      "grace_period_days": 3.0,
+      "recurrence_window_days": 45.0,
+      "min_reports_per_episode": 1,
+      "burst_window_days": 7.0,
+      "burst_z_threshold": 2.0,
+      "stale_after_days": 14.0,
+      "seasonality_min_span_days": 120.0
+    },
+    "severity": {
+      "levels": [
+        "low",
+        "moderate",
+        "high",
+        "critical"
+      ],
+      "weights": {
+        "low": 0.25,
+        "moderate": 0.5,
+        "high": 0.8,
+        "critical": 1.0
+      },
+      "train_supervised_head": true,
+      "test_size": 0.25
+    },
+    "ranking": {
+      "w_recurrence": 0.26,
+      "w_repeat_failure": 0.24,
+      "w_unresolved_time": 0.2,
+      "w_severity": 0.16,
+      "w_spatial_concentration": 0.07,
+      "w_trend": 0.07,
+      "top_k": 15,
+      "persistence_threshold": 0.45
+    },
+    "output_dir": "outputs",
+    "random_state": 20251214
+  },
+  "corpus_stats": {
+    "n_complaints": 1604,
+    "n_problems": 50,
+    "n_persistent_problems": 25,
+    "n_noise_complaints": 288,
+    "languages": {
+      "en": 678,
+      "mr": 430,
+      "hi": 496
+    },
+    "categories": {
+      "stray_animals": 150,
+      "drainage_waterlogging": 58,
+      "sewage_overflow": 103,
+      "road_pothole": 116,
+      "tree_hazard": 246,
+      "illegal_dumping": 109,
+      "garbage_collection": 150,
+      "noise_construction": 56,
+      "water_supply": 222,
+      "public_toilet": 39,
+      "street_light": 26,
+      "water_leakage": 41
+    },
+    "archetypes": {
+      "recurring": 15,
+      "unresolved": 10,
+      "one_off": 25
+    },
+    "confounder_problems": {
+      "category_confounder": 16,
+      "colocation_confounder": 16,
+      "temporal_split": 8
+    },
+    "departments": [
+      "Electrical",
+      "Encroachment & Building Permission",
+      "Garden & Tree Authority",
+      "Roads & Pavements",
+      "Sanitation",
+      "Sewerage",
+      "Solid Waste Management",
+      "Storm Water Drainage",
+      "Veterinary & Animal Welfare",
+      "Water Supply"
+    ]
+  },
+  "clustering": {
+    "backend": "builtin",
+    "n_clusters": 56,
+    "noise_fraction": 0.2064,
+    "cluster_sizes": [
+      5,
+      22,
+      27,
+      10,
+      6,
+      24,
+      15,
+      13,
+      9,
+      84,
+      52,
+      12,
+      9,
+      7,
+      52,
+      7,
+      16,
+      6,
+      50,
+      46,
+      14,
+      5,
+      43,
+      26,
+      27,
+      28,
+      11,
+      11,
+      6,
+      12,
+      12,
+      5,
+      19,
+      128,
+      9,
+      17,
+      48,
+      49,
+      5,
+      33,
+      43,
+      8,
+      12,
+      6,
+      5,
+      8,
+      14,
+      23,
+      9,
+      29,
+      7,
+      10,
+      20,
+      13,
+      43,
+      43
+    ],
+    "median_cluster_size": 13.5,
+    "mean_semantic": 0.45203764302341654,
+    "mean_geo_km": 7.955996133632316,
+    "mean_time_days": 66.34275223940378,
+    "mean_fused": 0.9709742367247672,
+    "gated_pair_fraction": 0.9364
+  },
+  "n_problem_clusters": 56,
+  "n_recurring_problems": 22,
+  "n_persistent_problems_reported": 35,
+  "persistence_threshold": 0.45,
+  "n_complaints_in_problems": 1273,
+  "classification": {
+    "category": {
+      "task": "category",
+      "trained": true,
+      "n_train": 987,
+      "n_test": 329,
+      "accuracy": 0.8906,
+      "macro_f1": 0.8765,
+      "note": "",
+      "per_class": {
+        "drainage_waterlogging": {
+          "precision": 1.0,
+          "recall": 0.7333,
+          "f1": 0.8462,
+          "support": 15.0
+        },
+        "garbage_collection": {
+          "precision": 0.825,
+          "recall": 0.8919,
+          "f1": 0.8571,
+          "support": 37.0
+        },
+        "illegal_dumping": {
+          "precision": 1.0,
+          "recall": 0.7778,
+          "f1": 0.875,
+          "support": 27.0
+        },
+        "noise_construction": {
+          "precision": 0.5238,
+          "recall": 0.7857,
+          "f1": 0.6286,
+          "support": 14.0
+        },
+        "public_toilet": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10.0
+        },
+        "road_pothole": {
+          "precision": 0.8529,
+          "recall": 1.0,
+          "f1": 0.9206,
+          "support": 29.0
+        },
+        "sewage_overflow": {
+          "precision": 0.963,
+          "recall": 1.0,
+          "f1": 0.9811,
+          "support": 26.0
+        },
+        "stray_animals": {
+          "precision": 0.7895,
+          "recall": 0.8108,
+          "f1": 0.8,
+          "support": 37.0
+        },
+        "street_light": {
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333,
+          "support": 7.0
+        },
+        "tree_hazard": {
+          "precision": 1.0,
+          "recall": 0.871,
+          "f1": 0.931,
+          "support": 62.0
+        },
+        "water_leakage": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 10.0
+        },
+        "water_supply": {
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565,
+          "support": 55.0
+        }
+      }
+    },
+    "severity": {
+      "task": "severity",
+      "trained": true,
+      "n_train": 1203,
+      "n_test": 401,
+      "accuracy": 0.7606,
+      "macro_f1": 0.7607,
+      "note": "",
+      "per_class": {
+        "critical": {
+          "precision": 0.9052,
+          "recall": 0.7143,
+          "f1": 0.7985,
+          "support": 147.0
+        },
+        "high": {
+          "precision": 0.6481,
+          "recall": 0.6422,
+          "f1": 0.6452,
+          "support": 109.0
+        },
+        "low": {
+          "precision": 0.8864,
+          "recall": 0.907,
+          "f1": 0.8966,
+          "support": 86.0
+        },
+        "moderate": {
+          "precision": 0.5843,
+          "recall": 0.8814,
+          "f1": 0.7027,
+          "support": 59.0
+        }
+      }
+    }
+  },
+  "anomaly": {
+    "method": "isolation-forest",
+    "flagged": [
+      0,
+      1,
+      9,
+      14,
+      18,
+      22,
+      29,
+      33,
+      35
+    ],
+    "feature_names": [
+      "size",
+      "span_days",
+      "inter_arrival_days",
+      "burst_count",
+      "trend_slope",
+      "repeat_failure_rate",
+      "false_closure_rate",
+      "radius_m",
+      "distinct_citizens_per_complaint",
+      "language_entropy",
+      "open_fraction",
+      "severity_score"
+    ]
+  },
+  "diagnostics": {
+    "embedding": {
+      "backend": "lexicon",
+      "model": "lexicon-bridged-svd",
+      "dim": 256,
+      "concept_axes": 41,
+      "available_backends": [
+        "lexicon"
+      ]
+    },
+    "language_id_agreement": 0.9682,
+    "clusters_with_recurrence": 22,
+    "mean_cluster_cohesion": 0.7047,
+    "complaints_as_noise": 331
+  },
+  "top_problems": [
+    {
+      "rank": 1,
+      "cluster_id": 33,
+      "headline": "Recurring water supply failure behind the community hall, Bhavani Peth",
+      "persistence_index": 0.8028,
+      "size": 128,
+      "department": "Water Supply",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 6
+    },
+    {
+      "rank": 2,
+      "cluster_id": 39,
+      "headline": "Recurring dangerous tree branches beside the municipal school, Camp (Bhavani Peth ward)",
+      "persistence_index": 0.7705,
+      "size": 33,
+      "department": "Garden & Tree Authority",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 3
+    },
+    {
+      "rank": 3,
+      "cluster_id": 19,
+      "headline": "Recurring water supply failure near the primary health centre, Wanowrie (Wanowrie-Ramtekdi ward)",
+      "persistence_index": 0.7686,
+      "size": 46,
+      "department": "Water Supply",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 3
+    },
+    {
+      "rank": 4,
+      "cluster_id": 9,
+      "headline": "Recurring water supply failure beside the garden entrance, Vishrantwadi (Yerwada-Kalas-Dhanori ward)",
+      "persistence_index": 0.7678,
+      "size": 84,
+      "department": "Water Supply",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 2
+    },
+    {
+      "rank": 5,
+      "cluster_id": 6,
+      "headline": "Recurring drainage failure and water-logging in Lane 5, Pimple Saudagar (Aundh-Baner ward)",
+      "persistence_index": 0.7627,
+      "size": 15,
+      "department": "Storm Water Drainage",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 3
+    },
+    {
+      "rank": 6,
+      "cluster_id": 55,
+      "headline": "Recurring stray animal hazards beside the garden entrance, Bibwewadi",
+      "persistence_index": 0.7625,
+      "size": 43,
+      "department": "Veterinary & Animal Welfare",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 4
+    },
+    {
+      "rank": 7,
+      "cluster_id": 5,
+      "headline": "Recurring stray animal hazards near the vegetable market, Pimple Saudagar (Aundh-Baner ward)",
+      "persistence_index": 0.7531,
+      "size": 24,
+      "department": "Veterinary & Animal Welfare",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 3
+    },
+    {
+      "rank": 8,
+      "cluster_id": 14,
+      "headline": "Recurring uncollected garbage beside the municipal school, Mundhwa (Hadapsar-Mundhwa ward)",
+      "persistence_index": 0.7527,
+      "size": 52,
+      "department": "Solid Waste Management",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 4
+    },
+    {
+      "rank": 9,
+      "cluster_id": 36,
+      "headline": "Recurring water supply failure near Sai Chowk, Dhankawadi (Dhankawadi-Sahakarnagar ward)",
+      "persistence_index": 0.7499,
+      "size": 48,
+      "department": "Water Supply",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 4
+    },
+    {
+      "rank": 10,
+      "cluster_id": 25,
+      "headline": "Recurring water pipeline leakage behind the community hall, Kalyani Nagar (Nagar Road-Vadgaonsheri ward)",
+      "persistence_index": 0.7437,
+      "size": 28,
+      "department": "Water Supply",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 4
+    },
+    {
+      "rank": 11,
+      "cluster_id": 37,
+      "headline": "Recurring dangerous tree branches at the service road, Kothrud (Kothrud-Bavdhan ward)",
+      "persistence_index": 0.74,
+      "size": 49,
+      "department": "Garden & Tree Authority",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 3
+    },
+    {
+      "rank": 12,
+      "cluster_id": 7,
+      "headline": "Recurring drainage failure and water-logging at the main chowk, Pimple Saudagar (Aundh-Baner ward)",
+      "persistence_index": 0.7374,
+      "size": 13,
+      "department": "Storm Water Drainage",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 3
+    },
+    {
+      "rank": 13,
+      "cluster_id": 8,
+      "headline": "Recurring drainage failure and water-logging behind the community hall, Pimple Saudagar (Aundh-Baner ward)",
+      "persistence_index": 0.7029,
+      "size": 9,
+      "department": "Storm Water Drainage",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 3
+    },
+    {
+      "rank": 14,
+      "cluster_id": 23,
+      "headline": "Recurring non-functional street lighting near Sai Chowk, Kalyani Nagar (Nagar Road-Vadgaonsheri ward)",
+      "persistence_index": 0.6929,
+      "size": 26,
+      "department": "Electrical",
+      "is_recurring": true,
+      "is_persistent_problem": true,
+      "n_episodes": 4
+    },
+    {
+      "rank": 15,
+      "cluster_id": 22,
+      "headline": "Unresolved dangerous tree branches near the temple, Yerwada (Yerwada-Kalas-Dhanori ward)",
+      "persistence_index": 0.6904,
+      "size": 43,
+      "department": "Garden & Tree Authority",
+      "is_recurring": false,
+      "is_persistent_problem": true,
+      "n_episodes": 0
+    }
+  ]
+}
