@@ -115,7 +115,23 @@ def cmd_run(args: argparse.Namespace) -> int:
     config = _load_config(args)
     result = CivicSignalPipeline(config).run()
     paths = save_results(result, config.output_dir)
-    dashboard = render_dashboard(result, Path(config.output_dir) / "dashboard.html")
+
+    # If an evaluation has already been run, carry its accuracy figures into the
+    # dashboard. Without this, a quick `run` would silently strip the "how much
+    # to trust this list" panel that `experiment` had put there.
+    summary = None
+    measured = Path(config.output_dir) / "experiments" / "experiment_results.json"
+    if measured.exists():
+        try:
+            summary = json.loads(measured.read_text(encoding="utf-8")).get(
+                "persistence_evaluation"
+            )
+        except (OSError, ValueError):
+            summary = None
+
+    dashboard = render_dashboard(
+        result, Path(config.output_dir) / "dashboard.html", experiment_summary=summary
+    )
 
     print(f"\nDiscovered {len(result.problems)} problem clusters from "
           f"{len(result.complaints)} complaints.")
